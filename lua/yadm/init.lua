@@ -3,12 +3,10 @@ local default_config = {
 }
 
 local updateconfig = function(config)
-	vim.validate({ config = { config, "table", true } })
+	vim.validate("config", config, "table", true)
 	config = vim.tbl_deep_extend("force", default_config, config or {})
 
-	vim.validate({
-		yadm_dir = { config.yadm_dir, "string" },
-	})
+	vim.validate("yadm_dir", config.yadm_dir, "string")
 
 	return config
 end
